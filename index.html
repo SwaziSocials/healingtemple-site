@@ -1,0 +1,991 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>The Healing Temple</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="img/favicon-512.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Sacramento&display=swap">
+</head><body>
+
+<style>
+:root{
+  --cream:#F6F2E9;
+  --cream-2:#EFE9DC;
+  --paper:#FBF8F1;
+  --olive:#3A4528;
+  --olive-2:#2C3520;
+  --on-olive:#F1ECDE;
+  --ink:#22271B;
+  --muted:#6F7364;
+  --gold:#A98442;
+  --gold-2:#C7A364;
+  --line:rgba(34,39,27,.14);
+  --line-2:rgba(34,39,27,.3);
+
+  --display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --body:"Jost","Helvetica Neue",Arial,sans-serif;
+  --script:"Sacramento","Snell Roundhand",cursive;
+
+  --wrap:1280px;
+  --gutter:clamp(18px,4vw,48px);
+  --pad:clamp(56px,7vw,96px);
+  --ease:cubic-bezier(.16,.72,.24,1);
+  --shadow:0 20px 50px -34px rgba(34,39,27,.6);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --cream:#15190F;--cream-2:#1C2115;--paper:#1A1F13;
+    --olive:#28311D;--olive-2:#1C2314;--on-olive:#EAE4D4;
+    --ink:#EAE4D4;--muted:#9EA28D;
+    --gold:#CBA765;--gold-2:#DEC08A;
+    --line:rgba(234,228,212,.15);--line-2:rgba(234,228,212,.3);
+    --shadow:0 20px 50px -34px rgba(0,0,0,.85);
+  }
+}
+:root[data-theme="dark"]{
+  --cream:#15190F;--cream-2:#1C2115;--paper:#1A1F13;
+  --olive:#28311D;--olive-2:#1C2314;--on-olive:#EAE4D4;
+  --ink:#EAE4D4;--muted:#9EA28D;
+  --gold:#CBA765;--gold-2:#DEC08A;
+  --line:rgba(234,228,212,.15);--line-2:rgba(234,228,212,.3);
+  --shadow:0 20px 50px -34px rgba(0,0,0,.85);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-weight:300;font-size:1rem;line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.14;margin:0;text-wrap:balance;letter-spacing:-.005em}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.stack{display:flex;flex-direction:column}
+.g8{gap:8px}.g14{gap:14px}.g20{gap:20px}.g28{gap:28px}.g40{gap:40px}
+
+.eyebrow{font-size:.7rem;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:0}
+.eyebrow.ink{color:var(--ink)}
+.script{font-family:var(--script);font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.18;color:var(--ink)}
+.lede{color:var(--muted);line-height:1.8}
+.small{font-size:.88rem}
+
+.icon{display:block;width:26px;height:26px}
+.lotus{display:block}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:11px;font-family:var(--body);font-size:.72rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;padding:15px 24px;border:1px solid transparent;border-radius:2px;text-decoration:none;cursor:pointer;transition:.4s var(--ease)}
+.btn .icon{width:15px;height:15px;flex:none}
+.btn-gold{background:var(--gold);color:#FDFAF3;border-color:var(--gold)}
+.btn-gold:hover{background:var(--olive);border-color:var(--olive);color:var(--on-olive)}
+.btn-line{background:rgba(251,248,241,.9);color:var(--ink);border-color:var(--line-2)}
+.btn-line:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.btn-onolive{background:var(--gold);color:#FDFAF3;border-color:var(--gold)}
+.btn-onolive:hover{background:transparent;color:var(--gold-2);border-color:var(--gold-2)}
+.link-more{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px}
+.link-more .icon{width:14px;height:14px}
+.link-more:hover{color:var(--ink);border-color:var(--ink)}
+
+/* ---------- header ---------- */
+header.site{position:sticky;top:0;z-index:80;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;min-height:64px;position:relative}
+.brand{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--ink);background:var(--paper);padding:10px 26px 14px;border-radius:0 0 16px 16px;margin-bottom:-34px;position:relative;z-index:2}
+.brand .lotus{width:30px;height:24px;color:var(--gold)}
+.brand b{font-family:var(--display);font-weight:400;font-size:1.02rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+[hidden]{display:none!important}
+.brand img.logo{display:block;height:58px;width:auto}
+.brand img.logo.dk{display:none}
+.foot .brand img.logo{height:64px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand img.logo.lt{display:none}:root:not([data-theme="light"]) .brand img.logo.dk{display:block}}
+:root[data-theme="dark"] .brand img.logo.lt{display:none}:root[data-theme="dark"] .brand img.logo.dk{display:block}
+@media (max-width:1020px){.brand img.logo{height:44px}}
+.next-retreat{display:flex;gap:10px;align-items:baseline;font-family:var(--display);font-size:1.25rem;color:var(--ink);margin:0}
+.next-retreat span{font-family:var(--body);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2,#A8823F)}
+section[id],div[id=retreats]{scroll-margin-top:84px}
+.brand small{font-size:.54rem;letter-spacing:.22em;color:var(--muted);white-space:nowrap}
+nav.main{display:flex;gap:clamp(14px,2vw,30px);margin-left:auto}
+nav.main button{background:none;border:0;padding:6px 0;cursor:pointer;font-family:var(--body);font-weight:400;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);position:relative}
+nav.main button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+nav.main button:hover{color:var(--ink)}
+nav.main button:hover::after,nav.main button[aria-current="page"]::after{transform:scaleX(1)}
+nav.main button[aria-current="page"]{color:var(--ink)}
+.menu-toggle{display:none;margin-left:auto;background:none;border:1px solid var(--line-2);border-radius:2px;padding:9px 11px;cursor:pointer;color:var(--ink)}
+.menu-toggle span{display:block;width:16px;height:1px;background:currentColor}
+.menu-toggle span+span{margin-top:5px}
+@media (max-width:1020px){
+  .brand{margin-bottom:0;padding:8px 0;align-items:flex-start}
+  .brand b{font-size:.86rem}
+  nav.main{position:fixed;inset:64px 0 auto 0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:6px var(--gutter) 20px;box-shadow:var(--shadow)}
+  nav.main[hidden]{display:none}
+  nav.main button{padding:14px 0;font-size:.9rem;border-bottom:1px solid var(--line);text-align:left}
+  nav.main button::after{display:none}
+  .menu-toggle{display:block;order:3}
+  .header-cta{display:none}
+}
+
+
+/* wordmark stand-in, echoes Terry's existing logo. Her logo file replaces this. */
+.wm{display:flex;flex-direction:column;align-items:center;line-height:1;color:var(--ink)}
+.wm i{font-style:normal;font-family:var(--display);font-size:.5rem;letter-spacing:.34em;text-transform:uppercase;margin-bottom:-2px}
+.wm em{font-style:normal;font-family:var(--script);font-size:1.9rem;line-height:.9;color:var(--ink)}
+.wm b{font-family:var(--display);font-weight:400;font-size:1.02rem;letter-spacing:.2em;text-transform:uppercase;margin-top:2px}
+.foot .wm{align-items:flex-start}
+@media (max-width:1020px){.wm{align-items:flex-start}.wm em{font-size:1.6rem}}
+
+/* ---------- photo slots ---------- */
+.ph{position:relative;overflow:hidden;background:linear-gradient(145deg,var(--cream-2),#DCD9C6 45%,#C6C7AE);display:flex;align-items:center;justify-content:center;isolation:isolate}
+.ph.deep{background:linear-gradient(150deg,var(--olive),var(--olive-2))}
+.ph .lotus{width:64px;height:50px;color:rgba(34,39,27,.14)}
+.ph.deep .lotus{color:rgba(241,236,222,.2)}
+.ph::after{content:"";position:absolute;left:14px;bottom:12px;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(34,39,27,.42)}
+.ph.photo::after{content:"Terry's photo";}
+.ph.deep::after{color:rgba(241,236,222,.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ph{background:linear-gradient(145deg,#232A18,#2E3722 55%,#3A4528)}:root:not([data-theme="light"]) .ph .lotus{color:rgba(234,228,212,.16)}:root:not([data-theme="light"]) .ph::after{color:rgba(234,228,212,.42)}}
+
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.ph.photo::after{content:""}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:clamp(420px,52vw,560px);display:flex;align-items:center;padding-block:clamp(48px,6vw,72px)}
+.hero .ph{position:absolute;inset:0}
+.hero .wrap{position:relative;z-index:3;width:100%}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:16px;align-items:flex-start;background:linear-gradient(100deg,rgba(251,248,241,0),rgba(251,248,241,.86) 14%);padding:clamp(20px,3vw,34px) clamp(20px,3vw,30px);border-radius:3px}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4rem)}
+.hero .sub{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);line-height:1.9}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.hero-quote{position:absolute;top:clamp(18px,4vw,42px);right:var(--gutter);z-index:4;max-width:230px;text-align:center;font-family:var(--display);font-style:italic;font-size:.95rem;line-height:1.6;color:var(--ink)}
+.hero-quote hr{width:22px;border:0;height:1px;background:var(--line-2);margin:12px auto 0}
+@media (max-width:900px){
+  .hero{display:block;min-height:0;padding:0}
+  .hero .ph{position:relative;inset:auto;height:min(68vw,420px)}
+  .hero .ph img{object-position:32% 30%}
+  .hero .wrap{padding-block:28px 36px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-grid>div:first-child{display:none}
+  .hero-copy{background:none;padding:0}
+  .hero-quote{display:none}
+}
+
+/* ---------- pillar band ---------- */
+.pillars{background:var(--paper);display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+.pillar{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 10px;border-right:1px solid var(--line)}
+.pillar:last-child{border-right:0}
+.pillar .icon{color:var(--gold);width:28px;height:28px}
+.pillar span{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase}
+@media (max-width:760px){.pillars{grid-template-columns:repeat(2,1fr)}.pillar{border-bottom:1px solid var(--line)}.pillar:nth-child(2n){border-right:0}.pillar:last-child{grid-column:1/-1;border-right:0;border-bottom:0}}
+
+/* ---------- offer split ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;background:var(--cream)}
+.panel{position:relative;min-height:clamp(340px,34vw,392px);display:flex;overflow:hidden}
+.panel .ph{position:absolute;inset:0}
+.panel .inner{position:relative;z-index:2;display:flex;flex-direction:column;gap:15px;align-items:flex-start;justify-content:center;padding:clamp(26px,3.4vw,44px);max-width:min(96%,470px)}
+.panel h2{font-size:clamp(1.7rem,2.9vw,2.35rem)}
+.panel.olive{background:var(--olive);color:var(--on-olive)}
+.panel.olive h2{color:var(--on-olive)}
+.panel.olive .lede{color:rgba(241,236,222,.82)}
+.panel.olive .eyebrow{color:var(--on-olive)}
+.panel.olive .ph{left:auto;right:0;width:38%}
+.panel.olive .inner{max-width:60%}
+.panel.shot .inner{background:linear-gradient(100deg,rgba(251,248,241,.92),rgba(251,248,241,.74) 62%,rgba(251,248,241,0))}
+.panel-script{position:absolute;top:clamp(22px,3vw,38px);right:clamp(20px,2.6vw,34px);z-index:3;text-align:right;font-family:var(--script);font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.1;color:var(--ink)}
+@media (max-width:880px){.panel.olive .inner{max-width:100%}.split{grid-template-columns:1fr}.panel.olive .ph{width:100%;opacity:.28}.panel.shot .inner{background:linear-gradient(180deg,rgba(251,248,241,.9),rgba(251,248,241,.78))}}
+
+@media (max-width:880px){.panel.shot{flex-direction:column}.panel-script{position:relative;top:auto;right:auto;text-align:left;padding:clamp(26px,3.4vw,44px) clamp(26px,3.4vw,44px) 0;font-size:1.6rem}}
+
+/* ---------- experiences row ---------- */
+.exp-band{background:var(--cream);padding-block:var(--pad)}
+.exp-head{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;max-width:62ch;margin-inline:auto}
+.exp-head h2{font-size:clamp(1.7rem,3.2vw,2.5rem)}
+.exp-row{display:flex;align-items:center;gap:clamp(18px,3vw,44px);margin-top:clamp(34px,4vw,54px);justify-content:center;flex-wrap:wrap}
+.exp-items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,30px);flex:1;min-width:min(100%,540px)}
+.exp{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+.exp .badge{width:62px;height:62px;border-radius:50%;background:var(--cream-2);display:grid;place-items:center;transition:.4s var(--ease)}
+.exp .icon{width:26px;height:26px;color:var(--ink)}
+.exp span{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.7}
+.exp:hover .badge{background:var(--gold)}
+.exp:hover .icon{color:#FDFAF3}
+.exp-cta{padding-left:clamp(18px,3vw,44px);border-left:1px solid var(--line)}
+@media (max-width:900px){.exp-items{grid-template-columns:repeat(3,1fr)}.exp-cta{border-left:0;padding-left:0;width:100%;display:flex;justify-content:center}}
+@media (max-width:520px){.exp-items{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- triptych ---------- */
+.trip{display:grid;grid-template-columns:.85fr 1.3fr .85fr;background:var(--paper);border-block:1px solid var(--line)}
+.trip>*{min-height:clamp(280px,26vw,320px)}
+.trip .cell{padding:clamp(26px,2.6vw,38px);display:flex;flex-direction:column;gap:14px;justify-content:center;align-items:flex-start;border-right:1px solid var(--line)}
+.trip .cell h2{font-size:clamp(1.35rem,2.1vw,1.75rem)}
+.trip .cell.testi{background:var(--cream-2)}
+.quote-mark{font-family:var(--display);font-size:2.6rem;line-height:.6;color:var(--gold)}
+.trip blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:1rem;line-height:1.66}
+.trip cite{font-style:normal;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.dots{display:flex;gap:7px;margin-top:auto}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line-2);display:block}
+.dots i:first-child{background:var(--gold)}
+.trip .ph.script-tile{position:relative}
+.trip .ph.script-tile::before{content:"";position:absolute;inset:0;background:rgba(34,39,27,.28);z-index:1}
+.trip .ph.script-tile .script{position:relative;z-index:2;color:#FBF8F1;text-align:center;padding:16px;text-shadow:0 2px 18px rgba(34,39,27,.5)}
+.trip .ph.script-tile .lotus{display:none}
+@media (max-width:900px){.trip{grid-template-columns:1fr}.trip>.ph{min-height:340px}.trip>.ph.portrait{min-height:440px}.trip .cell{border-bottom:1px solid var(--line)}}
+@media (max-width:640px){.trip{grid-template-columns:1fr}.trip .cell{border-right:0}}
+
+/* ---------- closing cta ---------- */
+.closing{position:relative;padding-block:clamp(56px,7vw,92px);overflow:hidden}
+.closing .ph{position:absolute;inset:0}
+.closing .ph::after{color:rgba(241,236,222,.45)}
+.closing .wrap{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.closing .copy{display:flex;flex-direction:column;gap:12px;max-width:64ch;color:var(--on-olive)}
+.closing h2{font-size:clamp(1.8rem,3.4vw,2.7rem);color:var(--on-olive)}
+.closing .eyebrow{color:var(--gold-2)}
+.closing p{color:rgba(241,236,222,.84)}
+
+/* ---------- generic sections for inner pages ---------- */
+section.band{padding-block:var(--pad)}
+.band.cream{background:var(--cream)}
+.band.paper{background:var(--paper)}
+.band.olive{background:var(--olive);color:var(--on-olive)}
+.band.olive h2,.band.olive h3{color:var(--on-olive)}
+.band.olive .lede{color:rgba(241,236,222,.82)}
+.band.olive .eyebrow{color:var(--gold-2)}
+.page-head{position:relative;padding-block:clamp(46px,6vw,74px);background:var(--paper);border-bottom:1px solid var(--line)}
+.page-head .stack{max-width:56ch}
+.page-head h1{font-size:clamp(2rem,4.2vw,3.05rem)}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:clamp(24px,3.4vw,52px)}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:clamp(16px,2.2vw,26px)}
+.card{background:var(--paper);border:1px solid var(--line);padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column;gap:12px;align-items:flex-start;transition:.45s var(--ease)}
+.card:hover{border-color:var(--gold-2);transform:translateY(-3px)}
+.card .icon{width:28px;height:28px;color:var(--gold)}
+.card h3{font-size:1.16rem}
+.card p{font-size:.9rem;color:var(--muted);line-height:1.75}
+ul.marks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px}
+ul.marks li{display:flex;gap:13px;align-items:flex-start;line-height:1.7}
+ul.marks li::before{content:"";width:6px;height:6px;border:1px solid var(--gold);transform:rotate(45deg);margin-top:11px;flex:none}
+.arc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.arc>div{padding:26px 20px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:9px}
+.arc>div:last-child{border-right:0}
+.arc .n{font-family:var(--display);font-size:1.4rem;color:var(--gold);line-height:1}
+.arc h3{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-family:var(--body);font-weight:400}
+.arc p{font-size:.86rem;color:var(--muted);line-height:1.7}
+@media (max-width:780px){.arc{grid-template-columns:1fr}.arc>div{border-right:0;border-bottom:1px solid var(--line)}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.gallery .ph{min-height:190px}
+
+/* to confirm */
+.tbc{border:1px dashed var(--line-2);padding:15px 17px;display:flex;gap:12px;align-items:flex-start}
+.tbc i{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:9px;flex:none}
+.tbc p{font-size:.83rem;color:var(--muted);line-height:1.65}
+.tbc b{display:block;font-weight:400;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.band.olive .tbc{border-color:rgba(241,236,222,.32)}
+.band.olive .tbc p{color:rgba(241,236,222,.74)}
+
+/* form */
+form.enquiry{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+form.enquiry label{display:flex;flex-direction:column;gap:6px;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+form.enquiry .full{grid-column:1/-1}
+form.enquiry input,form.enquiry select,form.enquiry textarea{font-family:var(--body);font-weight:300;font-size:.95rem;color:var(--ink);background:var(--paper);border:1px solid var(--line-2);border-radius:2px;padding:12px}
+form.enquiry textarea{min-height:116px;resize:vertical}
+form.enquiry input:focus,form.enquiry select:focus,form.enquiry textarea:focus{border-color:var(--gold);outline:none}
+@media (max-width:640px){form.enquiry{grid-template-columns:1fr}}
+.sent{border:1px solid var(--gold);padding:20px;display:flex;flex-direction:column;gap:8px}
+
+/* footer */
+footer.site{background:var(--paper);border-top:1px solid var(--line);padding-block:26px}
+.foot{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
+.foot .brand{background:none;padding:0;margin:0;border-radius:0;align-items:flex-start}
+.foot nav{display:flex;flex-wrap:wrap;gap:clamp(14px,2vw,28px)}
+.foot nav button{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.foot nav button:hover{color:var(--ink)}
+.foot .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.socials{display:flex;gap:14px}
+.socials a{color:var(--ink);display:block}
+.socials .icon{width:18px;height:18px}
+.foot-tag{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:820px){.foot{flex-direction:column;align-items:flex-start}.foot .right{align-items:flex-start}}
+
+/* testimonials */
+.voices{background:var(--cream-2);padding-block:var(--pad)}
+.voices-head{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:clamp(24px,3vw,36px)}
+.voices-head h2{font-size:clamp(1.6rem,3vw,2.4rem)}
+.voices-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
+.vcard{position:relative;display:block;width:100%;aspect-ratio:3/4;max-width:100%;padding:0;border:0;border-radius:2px;overflow:hidden;background:var(--olive-2);cursor:pointer}
+.vcard img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transition:transform .8s var(--ease)}
+.vcard:hover img{transform:scale(1.03)}
+.vcard .play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(251,248,241,.92);display:grid;place-items:center}
+.vcard .play svg{width:18px;height:18px;fill:#3A4528}
+.vcard .dur{position:absolute;right:8px;bottom:8px;padding:2px 8px;background:rgba(34,39,27,.72);color:#FBF8F1;font-size:.7rem;letter-spacing:.06em}
+@media (max-width:760px){.voices-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.feedback-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--olive);color:var(--on-olive);font-family:var(--body);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:var(--shadow)}
+.feedback-btn svg{width:16px;height:16px}
+.feedback-btn:hover{background:var(--gold)}
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+.view[hidden]{display:none}
+
+/* ---------- phone polish ---------- */
+@media (max-width:760px){
+  .bar{min-height:58px}
+  .brand .wm em{font-size:1.45rem}
+  .brand .wm b{font-size:.8rem}
+  .brand small{font-size:.5rem;letter-spacing:.16em}
+  nav.main{inset:58px 0 auto 0}
+  .pillars{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .pillars::-webkit-scrollbar{display:none}
+  .pillar,.pillar:nth-child(2n),.pillar:last-child{flex:0 0 34%;scroll-snap-align:start;border-bottom:0;border-right:1px solid var(--line);padding:18px 8px;grid-column:auto}
+  .pillar span{font-size:.6rem;letter-spacing:.16em}
+  .split{gap:12px;padding:12px 0}
+  .panel{flex-direction:column;min-height:0}
+  .panel .ph,.panel.olive .ph{position:relative;inset:auto;width:100%;height:62vw;max-height:360px;opacity:1}
+  .panel .inner,.panel.olive .inner{max-width:100%;padding:24px 20px 28px}
+  .panel.shot .inner{background:var(--paper)}
+  .panel-script{position:absolute;top:14px;right:14px;padding:10px 14px;background:rgba(239,233,220,.92);font-size:1.3rem;text-align:left}
+  .hero h1{font-size:2.5rem}
+  .hero .actions{width:100%}
+  .hero .actions .btn,.panel .btn,.closing .btn,.band .btn{justify-content:center}
+  .hero .actions .btn{flex:1 1 100%}
+  .exp-row{margin-top:28px}
+  .exp span{font-size:.6rem}
+  .trip .cell{padding:28px 20px}
+  .voices-head .script{font-size:1.5rem}
+  .closing{padding-block:48px}
+  .closing .btn{width:100%}
+  footer.site{padding-bottom:84px}
+  .feedback-btn{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));min-height:40px;padding:0 14px;font-size:.62rem}
+  form.enquiry .btn{width:100%;justify-content:center}
+}
+
+/* ---------- wordmark lockup (stand-in for her logo file) ---------- */
+.wm{display:inline-flex;flex-direction:row;align-items:flex-end;gap:.18em;line-height:1;color:var(--ink)}
+.wm em{font-family:var(--script);font-style:normal;font-size:2.35rem;line-height:.8;padding-bottom:.02em}
+.wm .wm-t{display:flex;flex-direction:column;align-items:center;gap:1px}
+.wm .wm-t i{font-style:normal;font-family:var(--display);font-size:.5rem;letter-spacing:.3em;text-transform:uppercase;margin:0}
+.wm .wm-t b{font-family:var(--display);font-weight:400;font-size:1.28rem;letter-spacing:.14em;text-transform:uppercase;margin:0}
+.brand{align-items:center}
+.foot .wm em{font-size:2rem}
+/* ---------- page heads with a picture ---------- */
+.page-head.with-img{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;align-items:stretch}
+.page-head.with-img .head-copy{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:clamp(40px,6vw,84px) clamp(20px,5vw,72px);max-width:680px;margin-left:auto}
+.page-head.with-img .head-copy h1{font-size:clamp(2.1rem,4.2vw,3.3rem)}
+.head-img{position:relative;margin:0;min-height:clamp(320px,40vw,560px);overflow:hidden;background:var(--cream-2)}
+.head-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.head-mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--paper)}
+.head-mosaic .head-img{min-height:0}
+.head-img.fit .fit-bg{object-fit:cover;filter:blur(22px) saturate(.9);transform:scale(1.15);opacity:.85}
+.head-img.fit .fit-main{object-fit:contain;padding:clamp(12px,2vw,28px) 0}
+@media (max-width:760px){.page-head.with-img .head-img.fit{height:auto;max-height:none;aspect-ratio:1200/960}}
+
+.panel-line{font-family:var(--script);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.1;color:var(--olive);margin:0}
+.photo-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,16px)}
+.photo-row figure{margin:0;aspect-ratio:1/1;max-width:100%;overflow:hidden;border-radius:2px;background:var(--cream-2)}
+.photo-row img{width:100%;height:100%;object-fit:cover;display:block}
+.ig-link{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:44px;color:var(--ink);text-decoration:none;font-size:.95rem;border-bottom:1px solid var(--line);padding:4px 0}
+.ig-link .icon{width:22px;height:22px;color:var(--gold-2,#A8823F)}
+.ig-link b{font-weight:600}
+.ig-link:hover{border-bottom-color:currentColor}
+.terry-gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
+.terry-gal figure{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:var(--cream-2)}
+.terry-gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.terry-gal figure:hover img{transform:scale(1.03)}
+@media (max-width:760px){.terry-gal{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:74%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-right:-16px;padding-right:16px}.terry-gal figure{scroll-snap-align:start}}
+.card.pic{padding:0;overflow:hidden;gap:0}
+.grid-3.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.grid-3.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid-3.six{grid-template-columns:1fr}}
+.card.pic a.more{margin-top:4px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);text-decoration:none}
+.card.pic .card-img{aspect-ratio:4/3;max-width:100%;width:100%;overflow:hidden;background:var(--cream-2)}
+.card.pic .card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.card.pic .card-body{padding:clamp(20px,2.2vw,28px);display:flex;flex-direction:column;gap:10px}
+.about-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(8px,1.4vw,16px)}
+.about-pair .ph{min-height:min(110vw,520px)}
+/* ---------- video lightbox ---------- */
+.vbox{position:fixed;inset:0;z-index:120;background:rgba(20,24,16,.86);display:flex;align-items:center;justify-content:center;padding:calc(56px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.vbox[hidden],.vbox [hidden]{display:none!important}
+.vbox-inner{position:relative;width:min(920px,100%);display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.vbox video{width:100%;max-height:78vh;background:#000;border-radius:2px}
+.vbox .vmsg{color:#F1ECDE;text-align:center;font-size:.95rem;line-height:1.6}
+.vbox .vmsg img{max-height:60vh;margin:0 auto 14px;display:block;border-radius:2px}
+.vbox-close{position:absolute;top:-48px;right:0;min-height:40px;padding:0 16px;border:1px solid rgba(241,236,222,.5);background:transparent;color:#F1ECDE;border-radius:999px;font-family:var(--body);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+@media (max-width:760px){
+  .page-head.with-img{grid-template-columns:1fr}
+  .page-head.with-img .head-img{order:-1;min-height:0;height:66vw;max-height:420px}
+  .page-head.with-img .head-copy{margin:0;max-width:none;padding:24px 20px 32px}
+  .head-mosaic{order:-1;height:44vw}
+  .head-mosaic .head-img,.page-head.with-img .head-mosaic .head-img{height:100%;max-height:none}
+  .about-pair{grid-template-columns:1fr 1fr}
+  .about-pair .ph{min-height:62vw}
+  .wm em{font-size:1.8rem}.wm .wm-t b{font-size:1rem}.wm .wm-t i{font-size:.42rem}
+}
+
+.hero-script{position:absolute;left:clamp(18px,3vw,44px);top:clamp(22px,4vw,48px);z-index:4;margin:0;font-family:var(--script);font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.15;color:#FBF8F1;text-shadow:0 2px 14px rgba(34,39,27,.55)}
+.trip{grid-template-columns:.8fr 1.15fr 1fr .8fr}
+.trip .cell.testi{align-items:center;text-align:center;gap:12px}
+.tcar{width:min(100%,210px)}
+.tcar .vcard{display:none;aspect-ratio:4/5}
+.tcar .vcard.on{display:block}
+.tdots{display:flex;gap:10px;justify-content:center}
+.tdots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid var(--gold-2);background:transparent;cursor:pointer}
+.tdots button[aria-selected="true"]{background:var(--gold-2)}
+.more-about{border-bottom:1px solid var(--line)}
+.foot-mail{font-size:.72rem;color:var(--muted);text-decoration:none}
+.panel.shot .inner{padding-right:clamp(120px,14vw,190px)}
+@media (max-width:1100px){.trip{grid-template-columns:1fr 1fr}.trip>.ph{min-height:340px}}
+.panel.shot .panel-script{background:rgba(251,248,241,.82);padding:18px 16px;border-radius:2px;color:var(--olive)}
+.panel-line.m-only{display:none}
+@media (max-width:900px){.hero-script{display:none}.panel.shot .panel-script{display:none}.panel-line.m-only{display:block}.panel.shot .inner{padding-right:0}}
+@media (max-width:640px){.trip{grid-template-columns:1fr}.tcar{width:min(100%,260px)}}
+
+/* ---------- moments gallery ---------- */
+.moments{background:var(--paper);padding-block:var(--pad);border-top:1px solid var(--line)}
+.moments-head{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-end;justify-content:space-between}
+.moments-head h2{font-size:clamp(1.7rem,3.2vw,2.5rem)}
+.moments-head .lede{max-width:44ch}
+.mom-grid{columns:4 220px;column-gap:clamp(8px,1.2vw,14px)}
+.mom{display:block;width:100%;margin:0 0 clamp(8px,1.2vw,14px);padding:0;border:0;background:var(--cream-2);cursor:zoom-in;overflow:hidden;border-radius:2px;break-inside:avoid}
+.mom img{display:block;width:100%;height:auto;transition:transform .8s var(--ease)}
+.mom:hover img{transform:scale(1.03)}
+.closing .call-fee{font-size:.85rem;letter-spacing:.04em;color:var(--gold-2)}
+.vbox .vimg{max-width:100%;max-height:82vh;margin:0 auto;display:block;border-radius:2px}
+@media (max-width:760px){.mom-grid{columns:2;column-gap:8px}.mom{margin-bottom:8px}}
+
+/* ---------- desktop proportion pass ---------- */
+@media (min-width:901px){
+  .hero{min-height:clamp(560px,46vw,760px)}
+  .hero .ph img{object-position:28% 18%!important}
+  .hero-script{font-size:clamp(1.4rem,1.9vw,1.9rem);top:clamp(90px,8vw,120px)}
+  .panel{min-height:clamp(400px,36vw,540px)}
+  .panel.shot .panel-script{display:none}
+  .panel.shot .panel-line.m-only{display:block}
+  .panel.shot .inner{padding-right:clamp(26px,3.4vw,44px);max-width:min(58%,500px);background:linear-gradient(100deg,rgba(251,248,241,.95),rgba(251,248,241,.86) 70%,rgba(251,248,241,0))}
+  .panel.shot .ph img{object-position:80% 55%!important}
+  .panel.olive .ph{width:44%}
+  .panel.olive .inner{max-width:56%}
+  .trip{grid-template-columns:1.05fr 1.1fr .95fr .9fr}
+  .trip>*{min-height:clamp(420px,34vw,560px)}
+  .trip .ph.portrait img{object-position:40% 25%!important}
+  .tcar{width:min(100%,240px)}
+}
+.mom-grid{columns:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,14px)}
+.mom{margin:0;aspect-ratio:4/5}
+.mom img{height:100%;object-fit:cover}
+@media (max-width:760px){.mom-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mom{margin:0}}
+/* ---------- Sep 28 review edits ---------- */
+.pillars{grid-template-columns:repeat(3,1fr)}
+@media (max-width:760px){.pillar,.pillar:nth-child(2n),.pillar:last-child{flex:1 1 0;border-right:1px solid var(--line)}.pillar:last-child{border-right:0}}
+.tcar{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tswipe{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.tnav{display:flex;align-items:center;gap:14px}
+.tnav .tarrow{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.tnav .tarrow:hover{background:var(--gold);border-color:var(--gold);color:#FDFAF3}
+.tnav .tarrow svg{width:14px;height:14px}
+.tnav .tarrow.prev svg{transform:scaleX(-1)}
+nav.main{gap:clamp(12px,1.5vw,26px)}
+nav.main button,.header-cta{white-space:nowrap}
+@media (min-width:1021px) and (max-width:1240px){.header-cta{padding:13px 16px;letter-spacing:.12em}nav.main button{letter-spacing:.1em;font-size:.7rem}}
+.mom-grid{grid-auto-flow:dense}
+.mom.feature{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.hero .ph img.hero-group{object-position:30% 45%!important}
+.moments-actions{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+/* ---------- Oct 4 events section ---------- */
+.events{background:var(--cream);padding-block:var(--pad);border-top:1px solid var(--line)}
+.events-head{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-end;justify-content:space-between}
+.events-head h2{font-size:clamp(1.7rem,3.2vw,2.5rem)}
+.events-head .lede{max-width:44ch}
+.ev-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(20px,2.6vw,30px) 0;border-bottom:1px solid var(--line)}
+.ev-date{display:flex;flex-direction:column;align-items:center;justify-content:center;width:96px;height:96px;border-radius:50%;background:var(--paper);border:1px solid var(--line-2);color:var(--gold)}
+.ev-date b{font-family:var(--display);font-weight:400;font-size:1.3rem;line-height:1;color:var(--ink)}
+.ev-date span{font-size:.66rem;letter-spacing:.2em;margin-top:6px}
+.ev-date .icon{width:28px;height:28px}
+.powered{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.powered a{color:var(--gold);text-decoration:none}
+.powered a:hover{text-decoration:underline}
+.closing h2{font-size:clamp(1.5rem,2.6vw,2.2rem);max-width:30ch}
+/* ---------- Oct 4 pm: hero portrait + event banner ---------- */
+.ev-banner{background:var(--olive);color:var(--on-olive)}
+.evb-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding-block:14px}
+.evb-title{margin:0;font-family:var(--display);font-size:1.05rem;display:flex;gap:12px;align-items:baseline}
+.ev-banner .eyebrow{color:var(--gold-2)}
+.evb-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px;flex:1;min-width:0}
+.evb-list a{color:var(--on-olive);text-decoration:none;font-size:.86rem;border-bottom:1px solid transparent}
+.evb-list a:hover{border-bottom-color:var(--gold-2)}
+.evb-list b{font-weight:500;color:var(--gold-2);margin-right:6px}
+.evb-cta{display:inline-flex;align-items:center;gap:8px;color:var(--gold-2);text-decoration:none;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+.evb-cta .icon{width:14px;height:14px}
+.ev-meta{font-size:.8rem;color:var(--muted)}
+.ev-date b{font-size:1.15rem}
+@media (max-width:640px){.evb-in{flex-direction:column;align-items:flex-start;gap:10px;padding-block:18px}.evb-list{flex-direction:column;width:100%;flex:none}.evb-title{flex-wrap:wrap}}
+.hero .ph img.hero-terry{object-position:50% 4%!important}
+@media (min-width:901px){
+  .hero{background:var(--paper)}
+  .hero .ph{inset:0 auto 0 0;width:44%}
+  .hero-copy{background:none}
+}
+@media (max-width:900px){.hero .ph{height:min(110vw,560px)}}
+/* ---------- Oct 6: warm hero banner back ---------- */
+.hero .ph img.hero-warm{object-position:30% 20%!important}
+@media (min-width:901px){
+  .hero.warm .ph{inset:0;width:auto}
+  .hero.warm .hero-copy{background:linear-gradient(100deg,rgba(251,248,241,0),rgba(251,248,241,.88) 12%)}
+}
+@media (max-width:900px){.hero.warm .ph{height:min(66vw,440px)}}
+/* ---------- Oct 7 edits ---------- */
+.mom.wide{grid-column:span 2;aspect-ratio:auto}
+.mom-grid{grid-auto-rows:clamp(170px,22vw,300px)}
+.mom,.mom.feature,.mom.wide{aspect-ratio:auto;height:100%}
+@media (max-width:760px){.mom-grid{grid-auto-rows:44vw}}
+.exp{justify-content:flex-start}
+.exp .exp-desc{display:block;font-size:.8rem;line-height:1.55;color:var(--muted);text-transform:none;letter-spacing:0;max-width:22ch}
+.exp-row{align-items:flex-start}
+.exp-cta{align-self:center}
+.ev-body{display:flex;flex-direction:column;gap:6px}
+.ev-body h3{font-size:clamp(1.2rem,2vw,1.5rem)}
+@media (min-width:1021px) and (max-width:1240px){nav.main{gap:13px}nav.main button{font-size:.66rem;letter-spacing:.07em}.header-cta{padding:12px 13px;font-size:.64rem;letter-spacing:.08em}.brand{padding:10px 14px 14px}.brand img.logo{height:50px}}
+@media (max-width:640px){.ev{grid-template-columns:72px minmax(0,1fr)}.ev-date{width:72px;height:72px}.ev .btn{grid-column:1/-1;justify-content:center}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="i-lotus" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M32 46C24 35 24 18 32 6c8 12 8 29 0 40Z"/>
+    <path d="M32 46C20 39 14 25 15 13c11 5 18 20 17 33Z"/>
+    <path d="M32 46c12-7 18-21 17-33-11 5-18 20-17 33Z"/>
+    <path d="M32 46C18 44 7 34 4 24c11-1 24 9 28 22Z"/>
+    <path d="M32 46c14-2 25-12 28-22-11-1-24 9-28 22Z"/>
+  </g>
+  <g id="i-sun" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+    <circle cx="12" cy="12" r="4.4"/>
+    <path d="M12 1.6v2.8M12 19.6v2.8M1.6 12h2.8M19.6 12h2.8M4.6 4.6l2 2M17.4 17.4l2 2M19.4 4.6l-2 2M6.6 17.4l-2 2"/>
+  </g>
+  <g id="i-moon" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M20 15.2A8.6 8.6 0 0 1 8.8 4a8.8 8.8 0 1 0 11.2 11.2Z"/>
+  </g>
+  <g id="i-leaf" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 4c0 9-5.6 14.6-13 14.6C4.4 12.4 9.6 4 20 4Z"/><path d="M15.4 8.6 4.6 20"/>
+  </g>
+  <g id="i-butterfly" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 7.4v10"/><path d="M12 7.4c-1.6-3-4-4.6-6.2-3.8-2.4.9-2.6 4-1 6 1.3 1.6 3.4 2 4.6 2.8 1.2.8 2 1.6 2.6 3.2"/>
+    <path d="M12 7.4c1.6-3 4-4.6 6.2-3.8 2.4.9 2.6 4 1 6-1.3 1.6-3.4 2-4.6 2.8-1.2.8-2 1.6-2.6 3.2"/>
+    <path d="M10.6 5.6 12 3.8l1.4 1.8"/>
+  </g>
+  <g id="i-meditate" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="5" r="2.4"/><path d="M12 9.4c-2.2 0-3.6 1.4-3.6 3.2 0 1.6 1.4 2.6 3.6 2.6s3.6-1 3.6-2.6c0-1.8-1.4-3.2-3.6-3.2Z"/>
+    <path d="M4.6 19.2c1.8-2.6 4.4-3.8 7.4-3.8s5.6 1.2 7.4 3.8"/>
+  </g>
+  <g id="i-home" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.4 10.6 12 3.6l8.6 7"/><path d="M5.6 12.2v8.2h12.8v-8.2"/><path d="M10 20.4v-4.8h4v4.8"/>
+  </g>
+  <g id="i-group" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="7" r="2.6"/><circle cx="4.8" cy="9.4" r="2.1"/><circle cx="19.2" cy="9.4" r="2.1"/>
+    <path d="M7.4 18c.6-2.7 2.3-4.2 4.6-4.2s4 1.5 4.6 4.2"/><path d="M1.8 17c.4-2 1.5-3.1 3-3.1"/><path d="M22.2 17c-.4-2-1.5-3.1-3-3.1"/>
+  </g>
+  <g id="i-expand" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+    <circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="12" r="6" opacity=".75"/><circle cx="12" cy="12" r="9.8" opacity=".45"/>
+  </g>
+  <g id="i-arrow" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 12h17M14 6l6 6-6 6"/>
+  </g>
+  <g id="i-ig" fill="none" stroke="currentColor" stroke-width="1.4">
+    <rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.6"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/>
+  </g>
+  <g id="i-fb" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M14.6 21.4v-8h2.7l.5-3.3h-3.2V8c0-1 .3-1.7 1.7-1.7h1.7V3.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.5H8.6v3.3h2.7v8Z"/>
+  </g>
+  <g id="i-yt" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+    <rect x="2.6" y="5.6" width="18.8" height="12.8" rx="4"/><path d="M10.4 9.4 15.6 12l-5.2 2.6Z"/>
+  </g>
+</defs></svg>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#home" data-go="home">
+      <img class="logo lt" src="img/logo-ink.png" alt="The Healing Temple, Soul Growth Coaching" width="1483" height="429"><img class="logo dk" src="img/logo-cream.png" alt="" aria-hidden="true" width="1483" height="429">
+    </a>
+    <nav class="main" id="nav">
+      <button data-go="home">Home</button>
+      <button data-go="coaching">Life Coaching</button>
+      <button data-go="retreats">Retreats</button>
+      <button data-go="about">About</button>
+      <button data-go="experiences">Experiences</button>
+      <button data-go="events">Events</button>
+      <button data-go="moments">Gallery</button>
+      <button data-go="contact">Contact</button>
+    </nav>
+    <a class="btn btn-gold header-cta" href="https://calendar.app.google/v9yfeFU5TGKi8Hjj6" target="_blank" rel="noopener" data-book>Book a Discovery Call</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<div class="view" id="view-home">
+
+  <section data-comment-target class="hero warm" id="home">
+    <div class="ph"><img class="hero-warm" src="img/hero-terry-ocean3.jpg" alt="Terry, founder of The Healing Temple, resting in white on a porch overlooking the ocean"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div></div>
+        <div class="hero-copy reveal in">
+          <h1>Come Back<br>to Yourself.</h1>
+          <p class="sub">Life Coaching &nbsp;&middot;&nbsp; Transformational Retreats<br>Soul-Centered Experiences</p>
+          <p>You've spent enough time being everything for everyone else. Now it's your time.</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="https://calendar.app.google/v9yfeFU5TGKi8Hjj6" target="_blank" rel="noopener" data-book>Book a Discovery Call <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-line" href="https://wellnessvacayretreats.com" target="_blank" rel="noopener">Explore Retreats</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ev-banner" id="evBanner">
+    <div class="wrap evb-in">
+      <p class="evb-title"><span class="eyebrow">Upcoming</span> Sundays at Rest House</p>
+      <ul class="evb-list">
+        <li data-end="2026-10-04"><a href="https://www.queenbynature.com/event-details/sundays-at-rest-house-beyond-the-mirror" target="_blank" rel="noopener"><b>Sun, Oct 4</b> Beyond the Mirror</a></li>
+        <li data-end="2026-11-15"><a href="https://www.queenbynature.com/event-details/sundays-at-rest-house-mama-money" target="_blank" rel="noopener"><b>Sun, Nov 15</b> Mama &amp; Money</a></li>
+        <li data-end="2026-12-13"><a href="https://www.queenbynature.com/event-details/sundays-at-rest-house-who-am-i-becoming" target="_blank" rel="noopener"><b>Sun, Dec 13</b> Who Am I Becoming?</a></li>
+      </ul>
+      <a class="evb-cta" href="#events" data-go="events">See events <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+
+  <div class="pillars">
+    <div class="pillar"><svg class="icon" viewBox="0 0 64 52" aria-hidden="true"><use href="#i-lotus"/></svg><span>Clarity</span></div>
+    <div class="pillar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg><span>Purpose</span></div>
+    <div class="pillar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-expand"/></svg><span>Transformation</span></div>
+  </div>
+
+  <section data-comment-target class="split" id="coaching">
+    <div class="panel olive reveal">
+      <div class="ph deep"><img src="img/ret/r08.jpg" alt="A warm embrace on a white terrace" style="object-position:32% 45%"></div>
+      <div class="inner">
+        <p class="eyebrow">Life Coaching</p>
+        <h2>Your Next Chapter Deserves Intention.</h2>
+        <p class="lede">One on one life coaching for women ready to break old patterns, gain clarity and rebuild confidence.</p>
+        <a class="btn btn-onolive" href="#experiences" data-go="experiences">Explore Life Coaching <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="panel shot reveal d1" id="retreats">
+      <div class="ph"><img src="img/ret/r01.jpg" alt="Retreat guests sharing a meal at a garden table in the hills" style="object-position:70% 55%"></div>
+      <div class="inner">
+        <p class="eyebrow ink">Private &amp; Group Retreats</p>
+        <p class="lede">Intimate, soul centered retreats designed for rest, reflection, renewal and real transformation.</p>
+        <p class="next-retreat"><span>Next retreat</span> June 2027</p>
+        <a class="btn btn-gold" href="https://wellnessvacayretreats.com" target="_blank" rel="noopener">Explore Retreats <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section data-comment-target class="exp-band" id="experiences">
+    <div class="wrap">
+      <div class="exp-head reveal">
+        <h2>More Than Coaching. A Whole-Person Approach.</h2>
+        <p class="eyebrow ink">Coaching is at the heart, with additional experiences to support your journey.</p>
+      </div>
+      <div class="exp-row reveal d1">
+        <div class="exp-items">
+          <button class="exp" data-go="contact"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg></span><span>Reiki<br>Healing</span><small class="exp-desc">Hands-on energy alignment and emotional clearing.</small></button>
+          <button class="exp" data-go="contact"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg></span><span>Dream<br>Interpretation</span><small class="exp-desc">Decode symbols, messages, and deeper meanings from your dreams.</small></button>
+          <button class="exp" data-go="contact"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-meditate"/></svg></span><span>Meditation<br>&amp; Sound Healing</span><small class="exp-desc">Vibrational healing using sound, frequency, and intuitive energy guidance.</small></button>
+          <button class="exp" data-go="contact"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg></span><span>Home Energy<br>Transformation</span><small class="exp-desc">Spiritual cleansing and energetic realignment for your home.</small></button>
+          <button class="exp" data-go="contact"><span class="badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-group"/></svg></span><span>Corporate &amp;<br>Group Wellness</span><small class="exp-desc">Spiritual wellness experiences for teams and organizations.</small></button>
+        </div>
+        <div class="exp-cta">
+          <a class="link-more" href="https://calendar.app.google/v9yfeFU5TGKi8Hjj6" target="_blank" rel="noopener">Book a discovery call<br>to choose yours <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-comment-target class="trip" id="about">
+    <div class="ph portrait"><img src="img/terry-print.jpg" alt="Terry, founder of The Healing Temple, in a bright print top with her hair up in a bun" style="object-position:50% 20%"></div>
+    <div class="cell">
+      <h2>My Story</h2>
+      <p class="small lede">I, Theressia Nangle, am a Soul Growth coach. I have helped many women expand, evolve, and live full lives by showing them the tools needed to delete old patterns, habits and behaviors that no longer serve them.</p>
+      <a class="btn btn-gold" href="#story" id="moreBtn" aria-expanded="false" aria-controls="story">Learn More About Me <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="cell testi">
+      <p class="eyebrow">In Their Words</p>
+      <div class="tcar"><button type="button" class="vcard" aria-label="Video testimonial 1"><img src="img/t1.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">0:33</span></button><button type="button" class="vcard" aria-label="Video testimonial 2"><img src="img/t2.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">0:32</span></button><button type="button" class="vcard" aria-label="Video testimonial 3"><img src="img/t3.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">0:37</span></button><button type="button" class="vcard" aria-label="Video testimonial 4"><img src="img/t4.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">0:30</span></button></div>
+      <div class="tnav"><button type="button" class="tarrow prev" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <div class="tdots" role="tablist" aria-label="Choose a testimonial"><button type="button" aria-label="Testimonial 1" aria-selected="true"></button><button type="button" aria-label="Testimonial 2"></button><button type="button" aria-label="Testimonial 3"></button><button type="button" aria-label="Testimonial 4"></button></div>
+      <button type="button" class="tarrow next" aria-label="Next testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      <p class="tswipe">Swipe for more</p>
+    </div>
+    <div class="ph deep script-tile"><img src="img/ret/r10.jpg" alt="A foot washing ritual with rose petals" style="object-position:50% 60%"><p class="script">Same Woman<br>Deeper Peace</p></div>
+  </section>
+
+  <div class="more-about" id="story" hidden>
+  <section data-comment-target class="band cream">
+    <div class="wrap grid-2">
+      <div class="ph reveal" style="min-height:min(120vw,600px)"><img src="img/beach.jpg" alt="Terry on the beach in a flowing striped dress" style="object-position:60% 50%"></div>
+      <div class="stack g20 reveal d1">
+        <h2>Why I built this space</h2>
+        <p>I worked in healthcare for over 24 years as a nurse. Money making “things” was my primary focus, because I have 2 kids depending on me for everything. I always had jobs and met my responsibilities financially. However, my happiness was external and temporary.</p>
+        <p>No matter what I bought, places I went, or people I dated, I was just alright. No complaints, but no ambition either. And why should I want more? “Be satisfied,” I heard often. “You have it good. You have a job. Your kids are healthy. What more do you want?”</p>
+        <p>I couldn’t verbalize it, but deep down I knew I wanted more. I wanted unbelievable levels of joy. I knew I wanted real authentic relationships. I wanted to feel it and harness all the good that was available to me.</p>
+        <p>Did I deserve to be happy? Deep down I knew I was not living my best life and that was where I wanted to be, and I was ready to do whatever it took to get there. I started evaluating my life looking at the things that had brought me to where I was.</p>
+        <p>I asked hard questions and had to get very honest about what I felt and why I felt that way, and the choices I had made. My spiritual mentor had me writing and taking several classes that helped me peel away all the stories I told myself. I had to take a good long look at who I was, where I was, and why I was there.</p>
+        <p>I’m so glad I did. The patience and loving environment I was in was able to hold all the layers I had to shed to transform my life. Now I can help others do the same.</p>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <section data-comment-target class="events" id="events">
+    <div class="wrap stack g28">
+      <div class="events-head reveal">
+        <div class="stack g14"><p class="eyebrow">Events</p><h2>Upcoming gatherings.</h2></div>
+        <p class="lede">Heart-centered conversations, tea and community. New dates are shared on Instagram first.</p>
+      </div>
+      <div class="ev-list reveal d1">
+        <article class="ev" data-end="2026-10-04">
+          <div class="ev-date"><b>Oct 4</b><span>Sunday</span></div>
+          <div class="ev-body">
+            <p class="eyebrow">Sundays at Rest House &middot; 11 AM to 2 PM</p>
+            <h3>Beyond the Mirror</h3>
+            <p class="lede small">An honest conversation about unrealistic beauty standards, comparison, self-image, and how women learn to see themselves. Special guest: Cece Dean, Wellness Ambassador.</p>
+            <p class="ev-meta">$65 advance, $70 day of if space remains. Tea and light brunch included &middot; Rest House at Queen By Nature Wellness, South Los Angeles</p>
+          </div>
+          <a class="btn btn-gold" href="https://www.queenbynature.com/event-details/sundays-at-rest-house-beyond-the-mirror" target="_blank" rel="noopener">Reserve <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="ev" data-end="2026-11-15">
+          <div class="ev-date"><b>Nov 15</b><span>Sunday</span></div>
+          <div class="ev-body">
+            <p class="eyebrow">Sundays at Rest House &middot; 11 AM to 2 PM</p>
+            <h3>Mama &amp; Money</h3>
+            <p class="lede small">A deep dive into money management, how to create wealth and reduce living from paycheck to paycheck. With guest speaker Khris Upshaw, Professional Life &amp; Health Agent.</p>
+            <p class="ev-meta">Complimentary, RSVP required. Brunch available for purchase &middot; Rest House at Queen By Nature Wellness, South Los Angeles</p>
+          </div>
+          <a class="btn btn-gold" href="https://www.queenbynature.com/event-details/sundays-at-rest-house-mama-money" target="_blank" rel="noopener">RSVP <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="ev" data-end="2026-12-13">
+          <div class="ev-date"><b>Dec 13</b><span>Sunday</span></div>
+          <div class="ev-body">
+            <p class="eyebrow">Sundays at Rest House &middot; 11 AM to 2 PM</p>
+            <h3>Who Am I Becoming?</h3>
+            <p class="lede small">A conversation about womanhood, manhood, identity, growth, and mindset. Meeting the next version of ourselves.</p>
+            <p class="ev-meta">$65 advance, $70 day of if space remains. Tea and light brunch included &middot; Rest House at Queen By Nature Wellness, South Los Angeles</p>
+          </div>
+          <a class="btn btn-gold" href="https://www.queenbynature.com/event-details/sundays-at-rest-house-who-am-i-becoming" target="_blank" rel="noopener">Reserve <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="ev">
+          <div class="ev-date"><b>June</b><span>2027</span></div>
+          <div class="ev-body">
+            <p class="eyebrow">Retreat</p>
+            <h3>Healing Retreat</h3>
+            <p class="lede small">An intimate, soul centered retreat designed for rest, reflection, renewal and real transformation.</p>
+          </div>
+          <a class="btn btn-gold" href="https://wellnessvacayretreats.com" target="_blank" rel="noopener">Details <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="ev ev-more">
+          <div class="ev-date"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg></div>
+          <div class="ev-body">
+            <p class="eyebrow">More dates coming</p>
+            <h3>Be the first to know.</h3>
+            <p class="lede small">Follow along for new events as they're announced.</p>
+          </div>
+          <a class="btn btn-line" href="https://www.instagram.com/the.healing.temple/" target="_blank" rel="noopener">@the.healing.temple</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section data-comment-target class="moments" id="moments">
+    <div class="wrap stack g28">
+      <div class="moments-head reveal">
+        <h2>Moments from The Healing Temple</h2>
+      </div>
+      <div class="mom-grid reveal d1">
+        <button type="button" class="mom feature" data-full="img/terry-speaking.jpg"><img src="img/terry-speaking.jpg" alt="Terry speaking at the microphone to a room of women" style="object-position:50% 35%" loading="lazy"></button>
+        <button type="button" class="mom" data-full="img/ret/r03.jpg"><img src="img/ret/r03.jpg" alt="Guests in white robes gathered around a fire pit" loading="lazy"></button>
+        <button type="button" class="mom" data-full="img/ret/r06.jpg"><img src="img/ret/r06.jpg" alt="A group resting on mats in a sunlit studio" loading="lazy"></button>
+        <button type="button" class="mom feature" data-full="img/ret/r12.jpg"><img src="img/ret/r12.jpg" alt="Women standing together in a bright room" loading="lazy"></button>
+        <button type="button" class="mom" data-full="img/ret/r05.jpg"><img src="img/ret/r05.jpg" alt="A sound healing session set up outdoors" loading="lazy"></button>
+        <button type="button" class="mom" data-full="img/ret/r02.jpg"><img src="img/ret/r02.jpg" alt="Retreat guests exploring a city together" loading="lazy"></button>
+        <button type="button" class="mom feature" data-full="img/dinner-white.jpg"><img src="img/dinner-white.jpg" alt="Women in white sharing dinner around a long table" style="object-position:50% 60%" loading="lazy"></button>
+        <button type="button" class="mom" data-full="img/ret/r04.jpg"><img src="img/ret/r04.jpg" alt="Guests talking around a long table under greenery" loading="lazy"></button>
+        <button type="button" class="mom wide" data-full="img/ret/r13.jpg"><img src="img/ret/r13.jpg" alt="A shared lunch on a terrace with a view of palms" loading="lazy"></button>
+        <button type="button" class="mom" data-full="img/ret/r07.jpg"><img src="img/ret/r07.jpg" alt="A women's circle smiling together" loading="lazy"></button>
+        <button type="button" class="mom" data-full="img/ret/r14.jpg"><img src="img/ret/r14.jpg" alt="Two women smiling together at a poolside retreat gathering" style="object-position:35% 30%" loading="lazy"></button>
+        <button type="button" class="mom wide" data-full="img/r11-hd.jpg"><img src="img/r11-hd.jpg" alt="Three women in white at an evening pool ceremony" style="object-position:50% 45%" loading="lazy"></button>
+        <button type="button" class="mom" data-full="img/ret/r09.jpg"><img src="img/ret/r09.jpg" alt="A warm embrace between two women in white by the pool at night" style="object-position:50% 40%" loading="lazy"></button>
+      </div>
+      <div class="moments-actions reveal d2">
+        <a class="btn btn-gold" href="https://wellnessvacayretreats.com" target="_blank" rel="noopener">Explore Upcoming Retreats <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="ig-link" href="https://www.instagram.com/the.healing.temple/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg><span>Follow along on Instagram <b>@the.healing.temple</b></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section data-comment-target class="closing" id="contact">
+    <div class="ph deep"><img src="img/ret/r15.jpg" alt="" style="object-position:50% 40%"><span style="position:absolute;inset:0;background:rgba(34,39,27,.72)"></span></div>
+    <div class="wrap">
+      <div class="copy reveal">
+        <h2>Book a discovery call and let's talk about where you are and where you need to be.</h2>
+        <p class="call-fee">Discovery calls are $50, non refundable, and credited toward your booking.</p>
+      </div>
+      <a class="btn btn-gold reveal d1" href="https://calendar.app.google/v9yfeFU5TGKi8Hjj6" target="_blank" rel="noopener" data-book>Book a Discovery Call <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<div class="vbox" id="vbox" hidden role="dialog" aria-modal="true" aria-label="Video testimonial">
+  <div class="vbox-inner">
+    <button class="vbox-close" id="vboxClose" type="button">Close</button>
+    <video id="vboxVideo" controls playsinline preload="metadata"></video>
+    <img class="vimg" id="vboxImg" alt="" hidden>
+    <div class="vmsg" id="vboxMsg" hidden></div>
+  </div>
+</div>
+
+<button class="feedback-btn" id="feedbackBtn" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/></svg>Leave feedback</button>
+
+<footer class="site">
+  <div class="wrap foot">
+    <a class="brand" href="#home" data-go="home">
+      <img class="logo lt" src="img/logo-ink.png" alt="The Healing Temple, Soul Growth Coaching" width="1483" height="429"><img class="logo dk" src="img/logo-cream.png" alt="" aria-hidden="true" width="1483" height="429">
+    </a>
+    <nav>
+      <button data-go="home">Home</button>
+      <button data-go="coaching">Life Coaching</button>
+      <button data-go="retreats">Retreats</button>
+      <button data-go="about">About</button>
+      <button data-go="experiences">Experiences</button>
+      <button data-go="events">Events</button>
+      <button data-go="moments">Gallery</button>
+      <button data-go="contact">Contact</button>
+    </nav>
+    <div class="right">
+      <div class="socials">
+        <a href="https://www.instagram.com/the.healing.temple/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24"><use href="#i-ig"/></svg></a>
+        <a href="https://facebook.com/TheHealingTemple.co" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon" viewBox="0 0 24 24"><use href="#i-fb"/></svg></a>
+        
+      </div>
+      <span class="foot-tag">A more aligned you is possible</span>
+      <a class="foot-mail" href="mailto:thehealingtemple.co@gmail.com">thehealingtemple.co@gmail.com</a>
+    </div>
+  </div>
+  <p class="powered">Powered by <a href="https://swazisocials.com" target="_blank" rel="noopener">Swazi Socials</a></p>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add("js");
+  var nav=document.getElementById("nav"),menuToggle=document.getElementById("menuToggle");
+  var mq=window.matchMedia("(max-width:1020px)"),obs=null;
+
+  if("IntersectionObserver" in window){
+    obs=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");obs.unobserve(e.target);}});
+    },{rootMargin:"0px 0px -6% 0px",threshold:.06});
+  }
+  function observeIn(root){
+    var it=root.querySelectorAll(".reveal");
+    for(var i=0;i<it.length;i++){obs?obs.observe(it[i]):it[i].classList.add("in");}
+  }
+  var home=document.getElementById("view-home");observeIn(home);
+  function openStory(){
+    var st=document.getElementById("story"),bt=document.getElementById("moreBtn");
+    if(!st||!st.hidden){return;}
+    st.hidden=false;
+    if(bt){bt.setAttribute("aria-expanded","true");bt.firstChild.nodeValue="Show Less ";}
+    observeIn(st);
+  }
+  function show(name,push){
+    if(name==="about"||name==="story"){openStory();}
+    var t=document.getElementById(name)||document.getElementById("home");
+    var b=document.querySelectorAll("nav.main button");
+    for(var i=0;i<b.length;i++){
+      if(b[i].getAttribute("data-go")===name){b[i].setAttribute("aria-current","page");}
+      else{b[i].removeAttribute("aria-current");}
+    }
+    if(mq.matches){nav.hidden=true;menuToggle.setAttribute("aria-expanded","false");}
+    if(push===false&&name==="home"){return;}
+    t.scrollIntoView({behavior:push===false?"auto":"smooth",block:"start"});
+    if(push!==false){history.replaceState(null,"","#"+name);}
+  }
+  document.addEventListener("click",function(ev){
+    var el=ev.target.closest("[data-go]");
+    if(!el){return;}
+    ev.preventDefault();
+    show(el.getAttribute("data-go"));
+  });
+  menuToggle.addEventListener("click",function(){
+    var open=nav.hidden;nav.hidden=!open;menuToggle.setAttribute("aria-expanded",open?"true":"false");
+  });
+  function sync(){if(mq.matches){nav.hidden=true;menuToggle.setAttribute("aria-expanded","false");}else{nav.hidden=false;}}
+  if(mq.addEventListener){mq.addEventListener("change",sync);}
+  sync();
+
+
+  var vbox=document.getElementById("vbox"),vv=document.getElementById("vboxVideo"),vmsg=document.getElementById("vboxMsg");
+  function closeV(){var vi=document.getElementById("vboxImg");if(vi){vi.hidden=true;vi.removeAttribute("src");}vv.pause();vv.removeAttribute("src");vv.load();vbox.hidden=true;}
+  document.getElementById("vboxClose").addEventListener("click",closeV);
+  vbox.addEventListener("click",function(e){if(e.target===vbox){closeV();}});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!vbox.hidden){closeV();}});
+  document.querySelectorAll(".vcard").forEach(function(b,i){
+    b.addEventListener("click",function(){
+      var n=(i%4)+1;
+      vmsg.hidden=true;document.getElementById("vboxImg").hidden=true;vv.hidden=false;vbox.hidden=false;
+      vv.poster="img/t"+n+".jpg";
+      vv.onerror=function(){vv.hidden=true;vmsg.innerHTML='<img src="img/t'+n+'.jpg" alt="">This video testimonial is being added to the site.';vmsg.hidden=false;};
+      vv.src="video/t"+n+".mp4";
+      var p=vv.play();if(p&&p.catch){p.catch(function(){});}
+    });
+  });
+
+
+
+  var vimg=document.getElementById("vboxImg");
+  document.querySelectorAll(".mom").forEach(function(b){
+    b.addEventListener("click",function(){
+      vv.pause();vv.hidden=true;vmsg.hidden=true;
+      var im=b.querySelector("img");vimg.src=b.getAttribute("data-full");vimg.alt=im?im.alt:"";vimg.hidden=false;
+      vbox.hidden=false;
+    });
+  });
+
+  var tc=document.querySelectorAll(".tcar .vcard"),td=document.querySelectorAll(".tdots button");
+  function tset(k){tc.forEach(function(c,i){c.classList.toggle("on",i===k);});td.forEach(function(d,i){d.setAttribute("aria-selected",i===k?"true":"false");});}
+  td.forEach(function(d,i){d.addEventListener("click",function(){tset(i);});});
+  var tk=0;function tgo(k){tk=(k+tc.length)%tc.length;tset(tk);}
+  td.forEach(function(d,i){d.addEventListener("click",function(){tk=i;});});
+  var tp=document.querySelector(".tarrow.prev"),tn=document.querySelector(".tarrow.next");
+  if(tp){tp.addEventListener("click",function(){tgo(tk-1);});}
+  if(tn){tn.addEventListener("click",function(){tgo(tk+1);});}
+  var car=document.querySelector(".tcar"),sx=null,sy=null,swiped=false;
+  if(car){
+    car.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;swiped=false;},{passive:true});
+    car.addEventListener("touchend",function(e){if(sx===null){return;}var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){swiped=true;tgo(dx<0?tk+1:tk-1);}sx=null;});
+    car.addEventListener("click",function(e){if(swiped){e.stopPropagation();e.preventDefault();swiped=false;}},true);
+  }
+  if(tc.length){tset(0);}
+  var mb=document.getElementById("moreBtn"),ms=document.getElementById("story");
+  if(mb&&ms){mb.addEventListener("click",function(ev){ev.preventDefault();var open=ms.hidden;ms.hidden=!open;mb.setAttribute("aria-expanded",open?"true":"false");mb.firstChild.nodeValue=open?"Show Less ":"Learn More About Me ";if(open){observeIn(ms);ms.scrollIntoView({behavior:"smooth",block:"start"});}});}
+  var fb=document.getElementById("feedbackBtn");
+  (async function(){
+    try{
+      var c=await window.claude?.use?.("comments");
+      if(!c){return;}
+      fb.hidden=false;
+      fb.addEventListener("click",function(){
+        var v=document.getElementById("view-home");
+        var mid=window.innerHeight/2,target=v;
+        (v?v.querySelectorAll("section"):[]).forEach(function(sec){var r=sec.getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid){target=sec;}});
+        c.openComposer({element:target||document.body}).catch(function(e){if(e&&e.code==="unavailable"){fb.hidden=true;}});
+      });
+    }catch(e){}
+  })();
+
+  (function(){var now=Date.now();document.querySelectorAll("[data-end]").forEach(function(el){var t=Date.parse(el.getAttribute("data-end")+"T23:59:59-08:00");if(t&&now>t){el.hidden=true;}});var bl=document.querySelectorAll(".evb-list li:not([hidden])");var b=document.getElementById("evBanner");if(b&&!bl.length){b.hidden=true;}})();
+  var initial=(location.hash||"#home").replace("#","");
+  setTimeout(function(){show(initial,false);},60);
+})();
+</script>
+
+
+</body></html>
